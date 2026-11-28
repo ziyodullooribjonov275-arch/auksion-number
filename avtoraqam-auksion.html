@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVTORAQAM.UZ — Rasmiy Avtomobil Raqamlari Auksioni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#0f172a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* O'zbekiston avtomobil raqami dizayni */
+        .uz-plate {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 3px solid #1e293b;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+            display: inline-flex;
+            align-items: center;
+            overflow: hidden;
+            user-select: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .uz-plate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+        }
+        .uz-plate-region {
+            border-right: 2.5px solid #1e293b;
+            padding: 6px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 1.65rem;
+            color: #0f172a;
+            line-height: 1;
+            background: #f1f5f9;
+        }
+        .uz-plate-main {
+            padding: 6px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 1.65rem;
+            color: #0f172a;
+            letter-spacing: 1px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .uz-plate-flag {
+            padding: 4px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            border-left: 1px solid #e2e8f0;
+        }
+        .flag-icon {
+            width: 22px;
+            height: 14px;
+            border-radius: 2px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 0.5px solid #cbd5e1;
+        }
+        .flag-blue { height: 30%; background: #0099B5; }
+        .flag-red1 { height: 5%; background: #CE1126; }
+        .flag-white { height: 30%; background: #FFFFFF; }
+        .flag-red2 { height: 5%; background: #CE1126; }
+        .flag-green { height: 30%; background: #1EB53A; }
+        .uz-text {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: #0099B5;
+            letter-spacing: 0.5px;
+            line-height: 1;
+        }
+
+        /* Maxsus animatsiyalar */
+        @keyframes pulse-border {
+            0%, 100% { border-color: #f59e0b; }
+            50% { border-color: #fde68a; }
+        }
+        .vip-glow {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.15);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Top Notification Bar -->
+    <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5 text-emerald-400 font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    Jonli auksion tizimi faol
+                </span>
+                <span class="hidden sm:inline text-slate-500">|</span>
+                <span class="hidden sm:inline">Barcha hududlar bo'yicha rasmiy onlayn savdolar</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span>Call-markaz: <strong class="text-white">+998 (71) 200-00-00</strong></span>
+                <button onclick="openCalculatorModal()" class="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2">
+                    Narx kalkulyatori
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-black text-lg shadow-md group-hover:scale-105 transition">
+                    UZ
+                </div>
+                <div>
+                    <span class="font-extrabold text-xl tracking-tight text-slate-900">AVTO<span class="text-blue-600">RAQAM</span></span>
+                    <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-400 -mt-1">Onlayn Auksion</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                <a href="#auctions" class="text-blue-600">Barcha raqamlar</a>
+                <a href="#constructor" class="hover:text-blue-600 transition">Raqam terish (Kalkulyator)</a>
+                <a href="#how-it-works" class="hover:text-blue-600 transition">Qanday sotib olinadi?</a>
+            </nav>
+
+            <!-- User Balance & Cart Actions -->
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex flex-col items-end bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+                    <span class="text-[10px] text-slate-500 font-medium uppercase">Sizning hisobingiz</span>
+                    <div class="flex items-center gap-1.5">
+                        <span id="userBalanceDisplay" class="font-bold text-sm text-slate-900">150 000 000 so'm</span>
+                        <button onclick="topUpBalance()" title="Hisobni to'ldirish" class="w-5 h-5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center text-xs font-bold transition">+</button>
+                    </div>
+                </div>
+
+                <!-- Saved / Favorites Button -->
+                <button onclick="toggleFavoritesFilter()" id="favFilterBtn" class="relative p-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 transition" title="Tanlangan raqamlar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    <span id="favCountBadge" class="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+
+                <!-- My Purchases / Bids Button -->
+                <button onclick="openMyOrdersModal()" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition shadow-sm">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <span class="hidden sm:inline">Xaridlarim</span>
+                    <span id="ordersCountBadge" class="bg-blue-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-md">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner & Live Stats -->
+    <section class="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#3b82f6 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold">
+                        <span>✨ Yangilangan 2026-yilgi tariflar va qulay interfeys</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        Avtomobilingiz uchun <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500">chiroyli raqamni</span> oson tanlang!
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Hududingizni tanlang, raqam toifasiga (VIP Oltin, Kumush, Bronza yoki Oddiy) qarab shaffof narxlarni solishtiring. Auksionda qatnashing yoki kutmasdan darhol sotib oling!
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#auctions" class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition flex items-center gap-2">
+                            <span>Raqamlarni ko'rish</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </a>
+                        <button onclick="openCalculatorModal()" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm backdrop-blur-sm transition flex items-center gap-2">
+                            <span>🧮 O'z raqamingiz narxini hisoblang</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 shadow-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                                🔥 Kun savdosi (VIP Oltin)
+                            </span>
+                            <span class="text-xs bg-rose-500/20 text-rose-300 border border-rose-500/30 px-2.5 py-0.5 rounded-full font-mono" id="heroTimer">02:45:19</span>
+                        </div>
+                        <div class="flex justify-center my-5">
+                            <div class="uz-plate scale-110 sm:scale-125">
+                                <div class="uz-plate-region">01</div>
+                                <div class="uz-plate-main">Z 777 ZZ</div>
+                                <div class="uz-plate-flag">
+                                    <div class="flag-icon">
+                                        <div class="flag-blue"></div><div class="flag-red1"></div><div class="flag-white"></div><div class="flag-red2"></div><div class="flag-green"></div>
+                                    </div>
+                                    <span class="uz-text">UZ</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mt-6 pt-4 border-t border-white/10 text-sm">
+                            <div>
+                                <span class="text-slate-400 text-xs block">Joriy auksion narxi:</span>
+                                <span class="font-extrabold text-lg text-white">185 000 000 <span class="text-xs font-normal text-slate-300">so'm</span></span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-400 text-xs block">Hudud koeffitsienti:</span>
+                                <span class="font-bold text-amber-400">Toshkent sh. (x1.5)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Filter & Search Section -->
+    <section id="auctions" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+                
+                <!-- 1. Hudud (Viloyat) tanlash -->
+                <div class="lg:col-span-3">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">1. Hudud (Viloyat)</label>
+                    <select id="regionFilter" onchange="applyFilters()" class="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                        <option value="all">🇺🇿 Barcha hududlar</option>
+                        <option value="01">01 - Toshkent shahri (Eng yuqori talab)</option>
+                        <option value="10">10 - Toshkent viloyati</option>
+                        <option value="20">20 - Sirdaryo viloyati</option>
+                        <option value="25">25 - Jizzax viloyati</option>
+                        <option value="30">30 - Samarqand viloyati</option>
+                        <option value="40">40 - Farg'ona viloyati</option>
+                        <option value="50">50 - Namangan viloyati</option>
+                        <option value="60">60 - Andijon viloyati</option>
+                        <option value="70">70 - Qashqadaryo viloyati</option>
+                        <option value="75">75 - Surxondaryo viloyati</option>
+                        <option value="80">80 - Buxoro viloyati</option>
+                        <option value="85">85 - Navoiy viloyati</option>
+                        <option value="90">90 - Xorazm viloyati</option>
+                        <option value="95">95 - Qoraqalpog'iston Resp.</option>
+                    </select>
+                </div>
+
+                <!-- 2. Raqam darajasi (Yaxshi / O'rtacha / Oddiy) -->
+                <div class="lg:col-span-3">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">2. Raqam toifasi (Sifati)</label>
+                    <select id="tierFilter" onchange="applyFilters()" class="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                        <option value="all">Barcha toifalar</option>
+                        <option value="vip">👑 VIP Oltin (777, 001, 888 + bir xil harf)</option>
+                        <option value="gold">🥇 Oltin (555, 100, 700, 007)</option>
+                        <option value="silver">🥈 Kumush (Ko'zgu: 121, 707, 010)</option>
+                        <option value="bronze">🥉 Bronza (Juftlik: 112, 550, 770)</option>
+                        <option value="standard">⚪ Oddiy (Hamyonbop narxlar)</option>
+                    </select>
+                </div>
+
+                <!-- 3. Shaxs yoki Yuridik -->
+                <div class="lg:col-span-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">3. Egasi turi</label>
+                    <select id="ownerFilter" onchange="applyFilters()" class="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                        <option value="all">Barchasi</option>
+                        <option value="individual">Jismoniy shaxs</option>
+                        <option value="legal">Yuridik shaxs</option>
+                    </select>
+                </div>
+
+                <!-- 4. Raqam bo'yicha qidiruv -->
+                <div class="lg:col-span-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">4. Raqam / Harf izlash</label>
+                    <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Masalan: 777 yoki ZZ" class="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold uppercase text-slate-800 placeholder:normal-case placeholder:font-normal focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <!-- 5. Saralash -->
+                <div class="lg:col-span-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">5. Narx bo'yicha</label>
+                    <select id="sortFilter" onchange="applyFilters()" class="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                        <option value="default">Tavsiya etilgan</option>
+                        <option value="price-asc">Arzonidan qimmatiga</option>
+                        <option value="price-desc">Qimmatidan arzoniga</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Region Price Info Banner -->
+            <div id="regionInfoBanner" class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-bold">Narx siyosati:</span>
+                    <span id="regionPriceNote">Toshkent shahri (01) raqamlari yuqori talab tufayli viloyatlarga nisbatan 30-50% qimmatroq baholanadi.</span>
+                </div>
+                <button onclick="resetFilters()" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1">
+                    <span>Filtrlarni tozalash</span> ✕
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Count & Quick Tier Pills -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Auksiondagi avtomobil raqamlari</h2>
+                <p class="text-sm text-slate-500">Topildi: <strong id="resultsCount" class="text-slate-900">0</strong> ta faol lot</p>
+            </div>
+
+            <!-- Quick Filter Pills -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="quickTier('all')" class="tier-pill active px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition">Barchasi</button>
+                <button onclick="quickTier('vip')" class="tier-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 hover:bg-amber-200 transition">👑 VIP Oltin</button>
+                <button onclick="quickTier('gold')" class="tier-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-yellow-100 text-yellow-800 hover:bg-yellow-200 transition">🥇 Oltin</button>
+                <button onclick="quickTier('silver')" class="tier-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">🥈 Kumush</button>
+                <button onclick="quickTier('standard')" class="tier-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">⚪ Oddiy (Arzon)</button>
+            </div>
+        </div>
+
+        <!-- Plates Grid -->
+        <div id="platesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards will be dynamically injected here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+            <div class="text-5xl mb-3">🔍</div>
+            <h3 class="text-lg font-bold text-slate-900">Hech qanday raqam topilmadi</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mt-1 mb-4">Qidiruv parametrlarini o'zgartirib ko'ring yoki boshqa viloyatni tanlang.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition">Barcha raqamlarni ko'rsatish</button>
+        </div>
+    </main>
+
+    <!-- Interactive Custom Plate Builder & Price Estimator Section -->
+    <section id="constructor" class="bg-slate-900 text-white py-14 my-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">Aqlli baholash tizimi</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">O'zingiz istagan raqamni tering va narxini biling!</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Tizimimiz avtomatik tarzda siz tanlagan <strong>viloyat koeffitsientini</strong> va raqamlar/harflar kombinatsiyasi <strong>qanchalik chiroyli (yaxshi yoki oddiy)</strong> ekanligini tahlil qilib, aniq bozor narxini chiqarib beradi.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-300 pt-2">
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> 01 (Toshkent sh.) eng yuqori talab koeffitsientiga ega (x1.5)</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Viloyatlar markazlari (10, 30, 40, 60) o'rtacha tarifda (x1.15)</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Boshqa hududlar (20, 75, 85, 95) eng hamyonbop narxlarda (x0.85)</li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="bg-white text-slate-900 rounded-2xl p-6 shadow-2xl">
+                        <div class="grid grid-cols-3 gap-3 mb-5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">Hudud kodi</label>
+                                <select id="calcRegion" onchange="calculateCustomPlate()" class="w-full h-11 px-3 rounded-xl border border-slate-300 font-bold text-slate-800 bg-slate-50">
+                                    <option value="01">01 (Toshkent sh.)</option>
+                                    <option value="10">10 (Toshkent vil.)</option>
+                                    <option value="30">30 (Samarqand)</option>
+                                    <option value="40">40 (Farg'ona)</option>
+                                    <option value="50">50 (Namangan)</option>
+                                    <option value="60">60 (Andijon)</option>
+                                    <option value="70">70 (Qashqadaryo)</option>
+                                    <option value="80">80 (Buxoro)</option>
+                                    <option value="90">90 (Xorazm)</option>
+                                    <option value="20">20 (Sirdaryo)</option>
+                                    <option value="95">95 (Qoraqalpog'iston)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">3 ta raqam</label>
+                                <input type="text" id="calcDigits" maxlength="3" value="777" oninput="calculateCustomPlate()" class="w-full h-11 px-3 rounded-xl border border-slate-300 font-mono font-bold text-center text-lg uppercase bg-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">3 ta harf</label>
+                                <input type="text" id="calcLetters" maxlength="3" value="AAA" oninput="calculateCustomPlate()" class="w-full h-11 px-3 rounded-xl border border-slate-300 font-mono font-bold text-center text-lg uppercase bg-slate-50">
+                            </div>
+                        </div>
+
+                        <!-- Live Preview Plate -->
+                        <div class="bg-slate-100 rounded-xl p-5 flex flex-col items-center justify-center border border-slate-200 mb-5">
+                            <div class="uz-plate scale-110 mb-3">
+                                <div class="uz-plate-region" id="previewRegion">01</div>
+                                <div class="uz-plate-main" id="previewMain">A 777 AA</div>
+                                <div class="uz-plate-flag">
+                                    <div class="flag-icon">
+                                        <div class="flag-blue"></div><div class="flag-red1"></div><div class="flag-white"></div><div class="flag-red2"></div><div class="flag-green"></div>
+                                    </div>
+                                    <span class="uz-text">UZ</span>
+                                </div>
+                            </div>
+                            <span id="calcTierBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">👑 VIP Oltin toifa</span>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-200">
+                            <div>
+                                <span class="text-xs text-slate-500 block">Taxminiy boshlang'ich narx:</span>
+                                <span id="calcEstimatedPrice" class="text-2xl font-extrabold text-blue-600">120 000 000 so'm</span>
+                            </div>
+                            <button onclick="orderCustomPlate()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+                                Auksionga qo'yish / Buyurtma
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works (Simple 3 Steps for Everyone) -->
+    <section id="how-it-works" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Qanday qilib oson sotib olish mumkin?</h2>
+            <p class="text-slate-500 text-sm mt-2">Hech qanday ortiqcha hujjatlarsiz, bor-yo'g'i 3 ta oddiy qadamda rasmiy avtoraqam egasiga aylaning.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 font-extrabold text-xl flex items-center justify-center mb-4">1</div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Hudud va raqamni tanlang</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">O'z viloyatingizni belgilang. Tizim raqamning chiroyliligiga qarab aniq va shaffof narxlarni ko'rsatadi.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 font-extrabold text-xl flex items-center justify-center mb-4">2</div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Stavka qo'ying yoki Darhol oling</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Auksionda narx taklif qiling yoki kutishni xohlamasangiz <strong>"Darhol sotib olish"</strong> tugmasini bosing.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 font-extrabold text-xl flex items-center justify-center mb-4">3</div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">YHXX (GAI) dan olib keting</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">To'lovdan so'ng sizga maxsus QR-kodli sertifikat beriladi. Istalgan YHXX bo'limidan raqamni 15 daqiqada olasiz.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-extrabold text-white text-lg">AVTO<span class="text-blue-500">RAQAM</span>.UZ</span>
+                <span class="text-xs text-slate-500">© 2026 Barcha huquqlar himoyalangan.</span>
+            </div>
+            <div class="text-xs text-slate-400">
+                O'zbekiston Respublikasi avtomobil raqamlari elektron savdo platformasi
+            </div>
+        </div>
+    </footer>
+
+    <!-- BID / BUY MODAL -->
+    <div id="actionModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <span id="modalBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">VIP Oltin</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 mt-1" id="modalRegionTitle">01 - Toshkent shahri</h3>
+                </div>
+                <button onclick="closeModal('actionModal')" class="text-slate-400 hover:text-slate-700 p-1 text-xl font-bold">✕</button>
+            </div>
+
+            <!-- Plate Display -->
+            <div class="bg-slate-100 rounded-xl p-5 flex justify-center my-4 border border-slate-200">
+                <div class="uz-plate scale-110">
+                    <div class="uz-plate-region" id="modalPlateRegion">01</div>
+                    <div class="uz-plate-main" id="modalPlateMain">Z 777 ZZ</div>
+                    <div class="uz-plate-flag">
+                        <div class="flag-icon">
+                            <div class="flag-blue"></div><div class="flag-red1"></div><div class="flag-white"></div><div class="flag-red2"></div><div class="flag-green"></div>
+                        </div>
+                        <span class="uz-text">UZ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Breakdown -->
+            <div class="space-y-2.5 text-sm bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5">
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Joriy auksion narxi:</span>
+                    <span class="font-bold text-slate-900" id="modalCurrentBid">0 so'm</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Keyingi minimal stavka (+5%):</span>
+                    <span class="font-bold text-blue-600" id="modalNextBid">0 so'm</span>
+                </div>
+                <div class="flex justify-between pt-2 border-t border-slate-200">
+                    <span class="text-slate-600 font-semibold">Kutmasdan darhol sotib olish:</span>
+                    <span class="font-extrabold text-emerald-600" id="modalBuyNowPrice">0 so'm</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2.5">
+                <button onclick="confirmPlaceBid()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition">
+                    🔨 Auksionda stavka qo'yish (<span id="btnBidAmount"></span>)
+                </button>
+                <button onclick="confirmBuyNow()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
+                    ⚡ Darhol sotib olish (<span id="btnBuyNowAmount"></span>)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MY ORDERS / BIDS MODAL -->
+    <div id="ordersModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200 mb-4">
+                <h3 class="text-lg font-extrabold text-slate-900">Mening xaridlarim va stavkalarim</h3>
+                <button onclick="closeModal('ordersModal')" class="text-slate-400 hover:text-slate-700 font-bold text-xl">✕</button>
+            </div>
+            <div id="ordersList" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                <!-- Orders injected here -->
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-200 flex justify-between items-center text-sm">
+                <span class="text-slate-500">Qolgan balans:</span>
+                <span class="font-extrabold text-slate-900" id="modalUserBalance">150 000 000 so'm</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+            <span id="toastIcon" class="text-lg">✅</span>
+            <span id="toastMessage">Amal muvaffaqiyatli bajarildi!</span>
+        </div>
+    </div>
+
+    <script>
+        // Viloyatlar ma'lumotlari va narx koeffitsientlari
+        const REGIONS = {
+            "01": { name: "Toshkent shahri", mult: 1.50, desc: "Eng yuqori talab hududi (x1.5 koeffitsient)" },
+            "10": { name: "Toshkent viloyati", mult: 1.25, desc: "Poytaxt atrofi hududi (x1.25 koeffitsient)" },
+            "30": { name: "Samarqand viloyati", mult: 1.20, desc: "Yuqori talab hududi (x1.20 koeffitsient)" },
+            "40": { name: "Farg'ona viloyati", mult: 1.15, desc: "Vodiy markaziy hududi (x1.15 koeffitsient)" },
+            "50": { name: "Namangan viloyati", mult: 1.10, desc: "Faol savdo hududi (x1.10 koeffitsient)" },
+            "60": { name: "Andijon viloyati", mult: 1.15, desc: "Faol savdo hududi (x1.15 koeffitsient)" },
+            "70": { name: "Qashqadaryo viloyati", mult: 1.05, desc: "Standart hududiy tarif (x1.05 koeffitsient)" },
+            "75": { name: "Surxondaryo viloyati", mult: 0.95, desc: "Imtiyozli hududiy tarif (x0.95 koeffitsient)" },
+            "80": { name: "Buxoro viloyati", mult: 1.10, desc: "Faol savdo hududi (x1.10 koeffitsient)" },
+            "85": { name: "Navoiy viloyati", mult: 1.00, desc: "Standart hududiy tarif (x1.00 koeffitsient)" },
+            "90": { name: "Xorazm viloyati", mult: 1.00, desc: "Standart hududiy tarif (x1.00 koeffitsient)" },
+            "20": { name: "Sirdaryo viloyati", mult: 0.90, desc: "Hamyonbop hududiy tarif (x0.90 koeffitsient)" },
+            "25": { name: "Jizzax viloyati", mult: 0.90, desc: "Hamyonbop hududiy tarif (x0.90 koeffitsient)" },
+            "95": { name: "Qoraqalpog'iston Resp.", mult: 0.85, desc: "Eng hamyonbop hududiy tarif (x0.85 koeffitsient)" }
+        };
+
+        // Toifalar (Yaxshi / O'rtacha / Oddiy)
+        const TIERS = {
+            vip:      { label: "👑 VIP Oltin", basePrice: 80000000, badgeClass: "bg-amber-100 text-amber-800 border border-amber-300", cardBorder: "border-amber-400 vip-glow" },
+            gold:     { label: "🥇 Oltin",     basePrice: 35000000, badgeClass: "bg-yellow-100 text-yellow-800 border border-yellow-300", cardBorder: "border-slate-200" },
+            silver:   { label: "🥈 Kumush",    basePrice: 12000000, badgeClass: "bg-slate-200 text-slate-800 border border-slate-300", cardBorder: "border-slate-200" },
+            bronze:   { label: "🥉 Bronza",    basePrice: 4500000,  badgeClass: "bg-orange-100 text-orange-800 border border-orange-200", cardBorder: "border-slate-200" },
+            standard: { label: "⚪ Oddiy",     basePrice: 1500000,  badgeClass: "bg-emerald-100 text-emerald-800 border border-emerald-200", cardBorder: "border-slate-200" }
+        };
+
+        // Boshlang'ich raqamlar bazasi (Har xil viloyat va har xil sifatdagi raqamlar)
+        let platesData = [
+            { id: 1,  region: "01", prefix: "Z", digits: "777", suffix: "ZZ", tier: "vip",      owner: "individual", bids: 14, timeLeft: 9840 },
+            { id: 2,  region: "01", prefix: "A", digits: "001", suffix: "AA", tier: "vip",      owner: "individual", bids: 21, timeLeft: 5400 },
+            { id: 3,  region: "30", prefix: "S", digits: "777", suffix: "SS", tier: "vip",      owner: "individual", bids: 9,  timeLeft: 14200 },
+            { id: 4,  region: "95", prefix: "K", digits: "777", suffix: "KK", tier: "vip",      owner: "individual", bids: 6,  timeLeft: 18500 },
+            { id: 5,  region: "01", prefix: "M", digits: "555", suffix: "AB", tier: "gold",     owner: "individual", bids: 8,  timeLeft: 7200 },
+            { id: 6,  region: "40", prefix: "F", digits: "888", suffix: "FA", tier: "gold",     owner: "legal",      bids: 5,  timeLeft: 11300 },
+            { id: 7,  region: "10", prefix: "B", digits: "700", suffix: "BB", tier: "gold",     owner: "individual", bids: 7,  timeLeft: 6300 },
+            { id: 8,  region: "60", prefix: "A", digits: "100", suffix: "NN", tier: "gold",     owner: "individual", bids: 4,  timeLeft: 15900 },
+            { id: 9,  region: "01", prefix: "D", digits: "707", suffix: "DA", tier: "silver",   owner: "individual", bids: 11, timeLeft: 4100 },
+            { id: 10, region: "80", prefix: "B", digits: "010", suffix: "UX", tier: "silver",   owner: "individual", bids: 3,  timeLeft: 22000 },
+            { id: 11, region: "50", prefix: "N", digits: "121", suffix: "NA", tier: "silver",   owner: "legal",      bids: 2,  timeLeft: 19400 },
+            { id: 12, region: "70", prefix: "Q", digits: "303", suffix: "QA", tier: "silver",   owner: "individual", bids: 5,  timeLeft: 8900 },
+            { id: 13, region: "01", prefix: "H", digits: "550", suffix: "HA", tier: "bronze",   owner: "individual", bids: 6,  timeLeft: 3200 },
+            { id: 14, region: "20", prefix: "S", digits: "770", suffix: "SD", tier: "bronze",   owner: "individual", bids: 1,  timeLeft: 25400 },
+            { id: 15, region: "90", prefix: "X", digits: "220", suffix: "XZ", tier: "bronze",   owner: "individual", bids: 2,  timeLeft: 17600 },
+            { id: 16, region: "01", prefix: "K", digits: "482", suffix: "LM", tier: "standard", owner: "individual", bids: 1,  timeLeft: 28800 },
+            { id: 17, region: "75", prefix: "T", digits: "639", suffix: "SU", tier: "standard", owner: "individual", bids: 0,  timeLeft: 36000 },
+            { id: 18, region: "85", prefix: "N", digits: "314", suffix: "NV", tier: "standard", owner: "legal",      bids: 0,  timeLeft: 41200 },
+            { id: 19, region: "25", prefix: "J", digits: "841", suffix: "JZ", tier: "standard", owner: "individual", bids: 0,  timeLeft: 31500 },
+            { id: 20, region: "30", prefix: "R", digits: "519", suffix: "SM", tier: "standard", owner: "individual", bids: 2,  timeLeft: 12900 }
+        ];
+
+        // Har bir lot uchun narxni hisoblash (Viloyat + Sifat + Stavkalar soni)
+        platesData.forEach(item => {
+            const regionMult = REGIONS[item.region].mult;
+            const base = TIERS[item.tier].basePrice;
+            const bidIncrease = 1 + (item.bids * 0.04);
+            item.currentPrice = Math.round((base * regionMult * bidIncrease) / 100000) * 100000;
+            item.buyNowPrice = Math.round((item.currentPrice * 1.35) / 100000) * 100000;
+        });
+
+        let userBalance = 150000000;
+        let favorites = new Set();
+        let showOnlyFavorites = false;
+        let myOrders = [];
+        let selectedPlateId = null;
+
+        // Pul formatlash (150 000 000 so'm)
+        function formatMoney(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+        }
+
+        // Vaqtni formatlash (02:45:19)
+        function formatTime(sec) {
+            const h = Math.floor(sec / 3600).toString().padStart(2, '0');
+            const m = Math.floor((sec % 3600) / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${h}:${m}:${s}`;
+        }
+
+        // Raqamlarni ekranga chiqarish
+        function renderPlates(list) {
+            const grid = document.getElementById('platesGrid');
+            const emptyState = document.getElementById('emptyState');
+            document.getElementById('resultsCount').textContent = list.length;
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = list.map(item => {
+                const regionInfo = REGIONS[item.region];
+                const tierInfo = TIERS[item.tier];
+                const isFav = favorites.has(item.id);
+                const plateFormatted = item.owner === 'individual' 
+                    ? `${item.prefix} ${item.digits} ${item.suffix}`
+                    : `${item.digits} ${item.prefix}${item.suffix}`;
+
+                return `
+                <div class="bg-white rounded-2xl border ${tierInfo.cardBorder} p-5 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between relative group">
+                    <!-- Top Meta Row -->
+                    <div class="flex justify-between items-center gap-2 mb-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${tierInfo.badgeClass}">
+                            ${tierInfo.label}
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                ${item.region} - ${regionInfo.name.split(' ')[0]}
+                            </span>
+                            <button onclick="toggleFavorite(${item.id})" class="p-1.5 rounded-lg hover:bg-rose-50 transition ${isFav ? 'text-rose-500' : 'text-slate-300 hover:text-rose-400'}" title="Sevimlilarga qo'shish">
+                                <svg class="w-5 h-5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Uzbekistan License Plate Visual -->
+                    <div class="bg-slate-50 rounded-xl py-6 px-3 flex flex-col items-center justify-center border border-slate-100 mb-4">
+                        <div class="uz-plate">
+                            <div class="uz-plate-region">${item.region}</div>
+                            <div class="uz-plate-main">${plateFormatted}</div>
+                            <div class="uz-plate-flag">
+                                <div class="flag-icon">
+                                    <div class="flag-blue"></div><div class="flag-red1"></div><div class="flag-white"></div><div class="flag-red2"></div><div class="flag-green"></div>
+                                </div>
+                                <span class="uz-text">UZ</span>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex items-center gap-3 text-[11px] text-slate-500 font-medium">
+                            <span>${item.owner === 'individual' ? '👤 Jismoniy shaxs' : '🏢 Yuridik shaxs'}</span>
+                            <span>•</span>
+                            <span>🔨 ${item.bids} ta stavka</span>
+                        </div>
+                    </div>
+
+                    <!-- Price & Timer Section -->
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <span class="text-[11px] font-semibold uppercase text-slate-400 block">Joriy auksion narxi</span>
+                                <span class="text-xl font-extrabold text-slate-900">${formatMoney(item.currentPrice)}</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[11px] text-slate-400 block">Tugash vaqti</span>
+                                <span class="font-mono text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded timer-display" data-seconds="${item.timeLeft}">
+                                    ${formatTime(item.timeLeft)}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span>Darhol sotib olish:</span>
+                            <span class="font-bold text-emerald-600">${formatMoney(item.buyNowPrice)}</span>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <button onclick="openActionModal(${item.id})" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition shadow-sm">
+                                Stavka qo'yish
+                            </button>
+                            <button onclick="openActionModal(${item.id})" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition shadow-sm">
+                                Darhol olish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Filtrlash funksiyasi
+        function applyFilters() {
+            const regionVal = document.getElementById('regionFilter').value;
+            const tierVal = document.getElementById('tierFilter').value;
+            const ownerVal = document.getElementById('ownerFilter').value;
+            const searchVal = document.getElementById('searchInput').value.trim().toUpperCase();
+            const sortVal = document.getElementById('sortFilter').value;
+
+            // Hudud narx siyosati haqida izoh yangilash
+            const noteEl = document.getElementById('regionPriceNote');
+            if (regionVal !== 'all' && REGIONS[regionVal]) {
+                noteEl.textContent = `${regionVal} - ${REGIONS[regionVal].name}: ${REGIONS[regionVal].desc}.`;
+            } else {
+                noteEl.textContent = "Toshkent shahri (01) raqamlari yuqori talab tufayli viloyatlarga nisbatan 30-50% qimmatroq baholanadi.";
+            }
+
+            let filtered = platesData.filter(item => {
+                if (showOnlyFavorites && !favorites.has(item.id)) return false;
+                if (regionVal !== 'all' && item.region !== regionVal) return false;
+                if (tierVal !== 'all' && item.tier !== tierVal) return false;
+                if (ownerVal !== 'all' && item.owner !== ownerVal) return false;
+                if (searchVal) {
+                    const fullStr = `${item.region}${item.prefix}${item.digits}${item.suffix}`;
+                    if (!fullStr.includes(searchVal)) return false;
+                }
+                return true;
+            });
+
+            if (sortVal === 'price-asc') {
+                filtered.sort((a, b) => a.currentPrice - b.currentPrice);
+            } else if (sortVal === 'price-desc') {
+                filtered.sort((a, b) => b.currentPrice - a.currentPrice);
+            }
+
+            renderPlates(filtered);
+        }
+
+        function quickTier(tier) {
+            document.getElementById('tierFilter').value = tier;
+            document.querySelectorAll('.tier-pill').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-blue-600');
+            });
+            event.target.classList.add('ring-2', 'ring-blue-600');
+            applyFilters();
+        }
+
+        function resetFilters() {
+            document.getElementById('regionFilter').value = 'all';
+            document.getElementById('tierFilter').value = 'all';
+            document.getElementById('ownerFilter').value = 'all';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortFilter').value = 'default';
+            showOnlyFavorites = false;
+            document.getElementById('favFilterBtn').classList.remove('bg-rose-50', 'border-rose-300', 'text-rose-600');
+            applyFilters();
+        }
+
+        function toggleFavorite(id) {
+            if (favorites.has(id)) {
+                favorites.delete(id);
+                showToast("Sevimlilardan olib tashlandi", "💔");
+            } else {
+                favorites.add(id);
+                showToast("Tanlangan raqamlarga saqlandi!", "❤️");
+            }
+            document.getElementById('favCountBadge').textContent = favorites.size;
+            applyFilters();
+        }
+
+        function toggleFavoritesFilter() {
+            showOnlyFavorites = !showOnlyFavorites;
+            const btn = document.getElementById('favFilterBtn');
+            if (showOnlyFavorites) {
+                btn.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-600');
+                showToast("Faqat siz tanlagan raqamlar ko'rsatilmoqda", "❤️");
+            } else {
+                btn.classList.remove('bg-rose-50', 'border-rose-300', 'text-rose-600');
+            }
+            applyFilters();
+        }
+
+        // Modal oynalar boshqaruvi
+        function openActionModal(id) {
+            const item = platesData.find(p => p.id === id);
+            if (!item) return;
+            selectedPlateId = id;
+
+            const regionInfo = REGIONS[item.region];
+            const tierInfo = TIERS[item.tier];
+            const nextBid = Math.round((item.currentPrice * 1.05) / 100000) * 100000;
+            const plateFormatted = item.owner === 'individual' 
+                ? `${item.prefix} ${item.digits} ${item.suffix}`
+                : `${item.digits} ${item.prefix}${item.suffix}`;
+
+            document.getElementById('modalBadge').textContent = tierInfo.label;
+            document.getElementById('modalBadge').className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${tierInfo.badgeClass}`;
+            document.getElementById('modalRegionTitle').textContent = `${item.region} - ${regionInfo.name}`;
+            document.getElementById('modalPlateRegion').textContent = item.region;
+            document.getElementById('modalPlateMain').textContent = plateFormatted;
+
+            document.getElementById('modalCurrentBid').textContent = formatMoney(item.currentPrice);
+            document.getElementById('modalNextBid').textContent = formatMoney(nextBid);
+            document.getElementById('modalBuyNowPrice').textContent = formatMoney(item.buyNowPrice);
+
+            document.getElementById('btnBidAmount').textContent = formatMoney(nextBid);
+            document.getElementById('btnBuyNowAmount').textContent = formatMoney(item.buyNowPrice);
+
+            document.getElementById('actionModal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Stavka qo'yish
+        function confirmPlaceBid() {
+            const item = platesData.find(p => p.id === selectedPlateId);
+            if (!item) return;
+
+            const nextBid = Math.round((item.currentPrice * 1.05) / 100000) * 100000;
+            if (userBalance < nextBid) {
+                showToast("Hisobingizda mablag' yetarli emas! '+' tugmasini bosib to'ldiring.", "⚠️");
+                return;
+            }
+
+            item.currentPrice = nextBid;
+            item.buyNowPrice = Math.round((nextBid * 1.35) / 100000) * 100000;
+            item.bids += 1;
+
+            myOrders.unshift({
+                plate: `${item.region} | ${item.prefix} ${item.digits} ${item.suffix}`,
+                type: "Auksion stavkasi",
+                price: nextBid,
+                status: "Yetakchi stavka",
+                date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+
+            updateOrdersBadge();
+            closeModal('actionModal');
+            applyFilters();
+            showToast(`Tabriklaymiz! ${formatMoney(nextBid)} stavka qabul qilindi!`, "🔨");
+        }
+
+        // Darhol sotib olish
+        function confirmBuyNow() {
+            const itemIndex = platesData.findIndex(p => p.id === selectedPlateId);
+            if (itemIndex === -1) return;
+            const item = platesData[itemIndex];
+
+            if (userBalance < item.buyNowPrice) {
+                showToast("Hisobingizda mablag' yetarli emas! '+' tugmasini bosib to'ldiring.", "⚠️");
+                return;
+            }
+
+            userBalance -= item.buyNowPrice;
+            updateBalanceDisplay();
+
+            myOrders.unshift({
+                plate: `${item.region} | ${item.prefix} ${item.digits} ${item.suffix}`,
+                type: "Darhol xarid",
+                price: item.buyNowPrice,
+                status: "Sotib olindi (QR tayyor)",
+                date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+
+            // Sotilgan raqamni ro'yxatdan o'chirish
+            platesData.splice(itemIndex, 1);
+            updateOrdersBadge();
+            closeModal('actionModal');
+            applyFilters();
+            showToast(`Muborak bo'lsin! Raqam rasman sizning nomingizga o'tdi!`, "🎉");
+        }
+
+        function updateBalanceDisplay() {
+            document.getElementById('userBalanceDisplay').textContent = formatMoney(userBalance);
+            document.getElementById('modalUserBalance').textContent = formatMoney(userBalance);
+        }
+
+        function topUpBalance() {
+            userBalance += 50000000;
+            updateBalanceDisplay();
+            showToast("Hisobingiz +50 000 000 so'mga to'ldirildi!", "💳");
+        }
+
+        function updateOrdersBadge() {
+            document.getElementById('ordersCountBadge').textContent = myOrders.length;
+        }
+
+        function openMyOrdersModal() {
+            const listEl = document.getElementById('ordersList');
+            if (myOrders.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Sizda hali xaridlar yoki stavkalar mavjud emas.</div>`;
+            } else {
+                listEl.innerHTML = myOrders.map(ord => `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
+                        <div>
+                            <div class="font-mono font-bold text-slate-900">${ord.plate}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${ord.type} • ${ord.date}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-sm text-blue-600">${formatMoney(ord.price)}</div>
+                            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 mt-1">${ord.status}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('ordersModal').classList.remove('hidden');
+        }
+
+        // Custom Plate Calculator (Aqlli baholash kalkulyatori)
+        function openCalculatorModal() {
+            document.getElementById('constructor').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function calculateCustomPlate() {
+            const reg = document.getElementById('calcRegion').value;
+            let digits = document.getElementById('calcDigits').value.replace(/[^0-9]/g, '').padEnd(3, '0').slice(0, 3);
+            let letters = document.getElementById('calcLetters').value.replace(/[^a-zA-Z]/g, '').toUpperCase().padEnd(3, 'A').slice(0, 3);
+
+            document.getElementById('previewRegion').textContent = reg;
+            document.getElementById('previewMain').textContent = `${letters[0]} ${digits} ${letters.slice(1)}`;
+
+            // Sifatni aniqlash mantiqi
+            const allSameDigits = (digits[0] === digits[1] && digits[1] === digits[2]);
+            const allSameLetters = (letters[0] === letters[1] && letters[1] === letters[2]);
+            const isRound = ['100','200','300','400','500','600','700','800','900','001','007','070','707'].includes(digits);
+            const isMirror = (digits[0] === digits[2]);
+
+            let detectedTier = 'standard';
+            if (allSameDigits && allSameLetters) {
+                detectedTier = 'vip';
+            } else if (allSameDigits || isRound) {
+                detectedTier = 'gold';
+            } else if (isMirror || allSameLetters) {
+                detectedTier = 'silver';
+            } else if (digits[0] === digits[1] || digits[1] === digits[2]) {
+                detectedTier = 'bronze';
+            }
+
+            const tierInfo = TIERS[detectedTier];
+            const regionMult = REGIONS[reg].mult;
+            const estimated = Math.round((tierInfo.basePrice * regionMult) / 100000) * 100000;
+
+            const badgeEl = document.getElementById('calcTierBadge');
+            badgeEl.textContent = `${tierInfo.label} toifa (${REGIONS[reg].name})`;
+            badgeEl.className = `px-3 py-1 rounded-full text-xs font-bold ${tierInfo.badgeClass}`;
+            document.getElementById('calcEstimatedPrice').textContent = formatMoney(estimated);
+        }
+
+        function orderCustomPlate() {
+            const reg = document.getElementById('calcRegion').value;
+            let digits = document.getElementById('calcDigits').value.replace(/[^0-9]/g, '').padEnd(3, '0').slice(0, 3);
+            let letters = document.getElementById('calcLetters').value.replace(/[^a-zA-Z]/g, '').toUpperCase().padEnd(3, 'A').slice(0, 3);
+
+            const allSameDigits = (digits[0] === digits[1] && digits[1] === digits[2]);
+            const allSameLetters = (letters[0] === letters[1] && letters[1] === letters[2]);
+            let tier = (allSameDigits && allSameLetters) ? 'vip' : (allSameDigits ? 'gold' : (digits[0] === digits[2] ? 'silver' : 'standard'));
+
+            const base = TIERS[tier].basePrice * REGIONS[reg].mult;
+            const price = Math.round(base / 100000) * 100000;
+
+            const newLot = {
+                id: Date.now(),
+                region: reg,
+                prefix: letters[0],
+                digits: digits,
+                suffix: letters.slice(1),
+                tier: tier,
+                owner: "individual",
+                bids: 0,
+                timeLeft: 21600,
+                currentPrice: price,
+                buyNowPrice: Math.round((price * 1.35) / 100000) * 100000
+            };
+
+            platesData.unshift(newLot);
+            resetFilters();
+            document.getElementById('auctions').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Siz tergan ${reg} | ${letters[0]} ${digits} ${letters.slice(1)} raqami auksionga qo'shildi!`, "✨");
+        }
+
+        // Toast xabarnoma
+        function showToast(msg, icon = "✅") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.remove('hidden', 'translate-y-4', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3200);
+        }
+
+        // Jonli taymerlar ishlashi
+        setInterval(() => {
+            platesData.forEach(item => {
+                if (item.timeLeft > 0) item.timeLeft--;
+            });
+            document.querySelectorAll('.timer-display').forEach((el, idx) => {
+                let sec = parseInt(el.getAttribute('data-seconds'), 10);
+                if (sec > 0) {
+                    sec--;
+                    el.setAttribute('data-seconds', sec);
+                    el.textContent = formatTime(sec);
+                }
+            });
+        }, 1000);
+
+        // Sahifa yuklanganda ishga tushirish
+        applyFilters();
+        calculateCustomPlate();
+    </script>
+</body>
+</html>
